@@ -1,0 +1,264 @@
+/* ---------------------------------------------------------------------------
+ * Design tokens & base reset — single source of truth for visual design.
+ * Import ONCE in main.ts.
+ * --------------------------------------------------------------------------- */
+
+:root {
+  /* ── Typography scale ──────────────────────────────────────────────────── */
+  --text-xs: 0.6875rem;   /* 11px — badges, labels */
+  --text-sm: 0.8125rem;   /* 13px — controls, chips */
+  --text-base: 0.875rem;  /* 14px — body, table data */
+
+  /* ── Spacing & sizing ──────────────────────────────────────────────────── */
+  --size-control: 2.5rem;  /* 40px — buttons, inputs, selects */
+  --radius-sm: 0.5rem;     /* 8px  — controls, cards */
+
+  /* ── Backgrounds ─────────────────────────────────────────────────── */
+  --background: hsl(37, 10%, 8%);        /* Page background           #13120f */
+  --card: hsl(37, 7%, 14%);              /* Cards, sidebar, modals    #262522 */
+  --muted: hsl(37, 7%, 22%);             /* Inputs, chips, buttons    #3c3a36 */
+  --muted-hover: hsl(37, 7%, 25%);       /* Muted hover state         #46433e */
+  --accent: hsl(37, 5%, 19%);            /* Row hover, selection      #33312e */
+
+  /* ── Borders ─────────────────────────────────────────────────────── */
+  --border: hsl(0, 0%, 25%);
+
+  /* ── Text ────────────────────────────────────────────────────────── */
+  --foreground: hsl(0, 0%, 73%);         /* Body text                 #bababa */
+  --muted-foreground: hsl(0, 0%, 58%);   /* Secondary text, labels    #949494 */
+
+  /* ── Primary ─────────────────────────────────────────────────────── */
+  --primary: hsl(209, 79%, 56%);
+  --primary-hover: hsl(209, 79%, 50%);
+  --primary-foreground: #fff;
+
+  /* ── Secondary ───────────────────────────────────────────────────── */
+  --secondary: hsl(88, 62%, 37%);
+  --secondary-bg: hsl(88, 62%, 37%, 0.15);
+
+  /* ── Ring ────────────────────────────────────────────────────────── */
+  --ring: hsl(209, 79%, 56%, 0.4);
+
+  /* ── Semantic ────────────────────────────────────────────────────── */
+  --success: hsl(88, 62%, 37%);
+  --success-bg: hsl(88, 62%, 37%, 0.12);
+  --destructive: hsl(0, 60%, 50%);
+  --destructive-bg: hsl(0, 60%, 50%, 0.08);
+
+  /* ── Skeleton ────────────────────────────────────────────────────── */
+  --skeleton: hsl(37, 5%, 17%);
+  --skeleton-shine: hsl(37, 5%, 22%);
+}
+
+/* ── CSS reset ──────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 16px base, no scaling across breakpoints */
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Base elements ──────────────────────────────────────────────────────── */
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+[role='button'] {
+  cursor: pointer;
+}
+
+/* ── Headings & buttons use Roboto for contrast ─────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+button {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+}
+
+/* ── Compact headings ───────────────────────────────────────────────────── */
+
+hgroup {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.375rem;
+  margin: 0;
+}
+
+hgroup > :not(:first-child):last-child,
+h2 + p {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* ── Form element margin reset ──────────────────────────────────────────── */
+
+button,
+input,
+select,
+label,
+fieldset,
+[role='button'] {
+  margin-bottom: 0;
+}
+
+/* ── Button system ─────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--size-control);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  color: var(--foreground);
+  background: var(--muted);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--muted-hover);
+}
+
+/* ── Progress (LoadingBar) ──────────────────────────────────────────────── */
+
+progress {
+  appearance: none;
+  border: none;
+  background: var(--muted);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--muted);
+}
+
+progress::-webkit-progress-value {
+  background: var(--primary);
+}
+
+progress::-moz-progress-bar {
+  background: var(--primary);
+}
+
+progress:indeterminate {
+  background-image: linear-gradient(
+    to right,
+    var(--muted) 30%,
+    var(--primary) 30%
+  );
+  background-size: 200% 100%;
+}
+
+/* ── Form controls ────────────────────────────────────────────────────────── */
+
+input:not([type='checkbox']):not([type='radio']),
+select {
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  height: var(--size-control);
+  box-sizing: border-box;
+}
+
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23949494' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  cursor: pointer;
+}
+
+input[type='date'] {
+  color-scheme: dark;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.5;
+}
+
+/* ── Card (article) — used by AuthLayout ────────────────────────────────── */
+
+article {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* ── Utility: text colors ─────────────────────────────────────────────────── */
+
+.text-destructive {
+  color: var(--destructive);
+}
+
+/* ── Required field indicator ──────────────────────────────────────────────── */
+
+[data-required]::after {
+  content: ' *';
+  color: var(--destructive);
+}
